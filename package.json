@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-fullstack-hostinger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack Interactive Portfolio (Single Web App for Hostinger Node.js hPanel)",
+  "engines": {
+    "node": ">=20.0.0 <23.0.0"
+  },
+  "scripts": {
+    "build": "npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build",
+    "start": "node backend/server.js",
+    "admin:create": "node backend/scripts/createAdmin.js",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev"
+  }
+}
