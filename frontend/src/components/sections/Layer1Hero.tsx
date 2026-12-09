@@ -58,127 +58,132 @@ export const Layer1Hero: React.FC = () => {
   const firstName = nameParts[0] || 'RAYHAN';
   const lastName = nameParts.slice(1).join(' ') || 'ADITYA';
 
-  // 1. Entrance animation (runs once safely with fromTo)
+  // 1. Entrance animation & parallax scoped to desktop (>= 1024px) via gsap.matchMedia()
   useGSAP(
     () => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      const mm = gsap.matchMedia();
 
-      tl.fromTo(
-        '.hero-top-bar',
-        { opacity: 0, y: -15 },
-        { opacity: 1, y: 0, duration: 0.8 }
-      )
-        .fromTo(
-          bgTextRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out' },
-          '-=0.5'
+      mm.add('(min-width: 1024px)', () => {
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        tl.fromTo(
+          '.hero-top-bar',
+          { opacity: 0, y: -15 },
+          { opacity: 1, y: 0, duration: 0.8 }
         )
-        .fromTo(
-          portraitRef.current,
-          { scale: 0.92, opacity: 0, y: 40 },
-          { scale: 1, opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' },
-          '-=0.9'
-        )
-        .fromTo(
-          leftContentRef.current,
-          { x: -30, opacity: 0 },
-          { x: 0, opacity: 1, duration: 1.0 },
-          '-=0.8'
-        )
-        .fromTo(
-          rightContentRef.current,
-          { x: 30, opacity: 0 },
-          { x: 0, opacity: 1, duration: 1.0 },
-          '-=0.8'
+          .fromTo(
+            bgTextRef.current,
+            { opacity: 0, y: 30 },
+            { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out' },
+            '-=0.5'
+          )
+          .fromTo(
+            portraitRef.current,
+            { scale: 0.92, opacity: 0, y: 40 },
+            { scale: 1, opacity: 1, y: 0, duration: 1.2, ease: 'power3.out' },
+            '-=0.9'
+          )
+          .fromTo(
+            leftContentRef.current,
+            { x: -30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 1.0 },
+            '-=0.8'
+          )
+          .fromTo(
+            rightContentRef.current,
+            { x: 30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 1.0 },
+            '-=0.8'
+          );
+
+        // ScrollTrigger Parallax on outer wrapper (Decoupled from intro & mouse parallax)
+        gsap.fromTo(
+          bgScrollRef.current,
+          { opacity: 1, yPercent: 0 },
+          {
+            opacity: 0.2,
+            yPercent: 20,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
         );
 
-      // ScrollTrigger Parallax on outer wrapper (Decoupled from intro & mouse parallax)
-      // Explicitly defined from { opacity: 1, yPercent: 0 } so scrubbing back to top always restores full opacity
-      gsap.fromTo(
-        bgScrollRef.current,
-        { opacity: 1, yPercent: 0 },
-        {
-          opacity: 0.2,
-          yPercent: 20,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+        gsap.fromTo(
+          portraitRef.current,
+          { yPercent: 0 },
+          {
+            yPercent: 12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
 
-      gsap.fromTo(
-        portraitRef.current,
-        { yPercent: 0 },
-        {
-          yPercent: 12,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+        // Smooth 60fps Mouse Parallax with quickTo
+        const xToPortrait = gsap.quickTo(portraitRef.current, 'x', { duration: 0.9, ease: 'power3' });
+        const yToPortrait = gsap.quickTo(portraitRef.current, 'y', { duration: 0.9, ease: 'power3' });
 
-      // Smooth 60fps Mouse Parallax with quickTo
-      const xToPortrait = gsap.quickTo(portraitRef.current, 'x', { duration: 0.9, ease: 'power3' });
-      const yToPortrait = gsap.quickTo(portraitRef.current, 'y', { duration: 0.9, ease: 'power3' });
+        const xToBg = gsap.quickTo(bgTextRef.current, 'x', { duration: 1.2, ease: 'power3' });
+        const yToBg = gsap.quickTo(bgTextRef.current, 'y', { duration: 1.2, ease: 'power3' });
 
-      const xToBg = gsap.quickTo(bgTextRef.current, 'x', { duration: 1.2, ease: 'power3' });
-      const yToBg = gsap.quickTo(bgTextRef.current, 'y', { duration: 1.2, ease: 'power3' });
+        const xToLeft = gsap.quickTo(leftContentRef.current, 'x', { duration: 1.0, ease: 'power3' });
+        const yToLeft = gsap.quickTo(leftContentRef.current, 'y', { duration: 1.0, ease: 'power3' });
 
-      const xToLeft = gsap.quickTo(leftContentRef.current, 'x', { duration: 1.0, ease: 'power3' });
-      const yToLeft = gsap.quickTo(leftContentRef.current, 'y', { duration: 1.0, ease: 'power3' });
+        const handleMouseMove = (e: MouseEvent) => {
+          if (!containerRef.current) return;
+          const rect = containerRef.current.getBoundingClientRect();
+          const mouseX = e.clientX - rect.left - rect.width / 2;
+          const mouseY = e.clientY - rect.top - rect.height / 2;
 
-      const handleMouseMove = (e: MouseEvent) => {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const mouseX = e.clientX - rect.left - rect.width / 2;
-        const mouseY = e.clientY - rect.top - rect.height / 2;
+          const normalizedX = mouseX / (rect.width / 2);
+          const normalizedY = mouseY / (rect.height / 2);
 
-        const normalizedX = mouseX / (rect.width / 2);
-        const normalizedY = mouseY / (rect.height / 2);
+          // Portrait moves with mouse
+          xToPortrait(normalizedX * 18);
+          yToPortrait(normalizedY * 12);
 
-        // Portrait moves with mouse
-        xToPortrait(normalizedX * 18);
-        yToPortrait(normalizedY * 12);
+          // Background Text moves in opposite direction for maximum depth
+          xToBg(-normalizedX * 28);
+          yToBg(-normalizedY * 16);
 
-        // Background Text moves in opposite direction for maximum depth
-        xToBg(-normalizedX * 28);
-        yToBg(-normalizedY * 16);
+          // Foreground subtle reaction
+          xToLeft(-normalizedX * 10);
+          yToLeft(-normalizedY * 8);
+        };
 
-        // Foreground subtle reaction
-        xToLeft(-normalizedX * 10);
-        yToLeft(-normalizedY * 8);
-      };
+        const handleMouseLeave = () => {
+          xToPortrait(0);
+          yToPortrait(0);
+          xToBg(0);
+          yToBg(0);
+          xToLeft(0);
+          yToLeft(0);
+        };
 
-      const handleMouseLeave = () => {
-        xToPortrait(0);
-        yToPortrait(0);
-        xToBg(0);
-        yToBg(0);
-        xToLeft(0);
-        yToLeft(0);
-      };
-
-      const container = containerRef.current;
-      if (container) {
-        container.addEventListener('mousemove', handleMouseMove);
-        container.addEventListener('mouseleave', handleMouseLeave);
-      }
-
-      return () => {
+        const container = containerRef.current;
         if (container) {
-          container.removeEventListener('mousemove', handleMouseMove);
-          container.removeEventListener('mouseleave', handleMouseLeave);
+          container.addEventListener('mousemove', handleMouseMove);
+          container.addEventListener('mouseleave', handleMouseLeave);
         }
-      };
+
+        return () => {
+          if (container) {
+            container.removeEventListener('mousemove', handleMouseMove);
+            container.removeEventListener('mouseleave', handleMouseLeave);
+          }
+        };
+      });
+
+      return () => mm.revert();
     },
     { scope: containerRef }
   );
@@ -213,45 +218,161 @@ export const Layer1Hero: React.FC = () => {
     <section
       ref={containerRef}
       id="hero"
-      className="relative w-full h-screen min-h-[700px] overflow-hidden bg-[#0B0B0B] text-white select-none border-b border-white/5"
+      className="relative w-full min-h-screen lg:h-screen lg:min-h-[700px] overflow-x-clip lg:overflow-hidden bg-[#0B0B0B] text-white select-none border-b border-white/5"
     >
       {/* =========================================================================
-          LAYER 1: Background Text "PORTFOLIO" (z-10, absolute)
-          Skala lebar 1.38x, tinggi berakhir tepat di bawah nama putih (tidak menabrak role merah)
+          MOBILE & TABLET LAYOUT (< 1024px): Editorial Portrait Stack
           ========================================================================= */}
-      <div
-        ref={bgScrollRef}
-        className="absolute inset-x-0 top-[3.5vh] md:top-[4vh] w-full flex justify-center pointer-events-none z-10 select-none"
-      >
-        <div ref={bgTextRef} className="w-full flex justify-center items-start will-change-transform">
-          <h1
-            className="font-['Bebas_Neue',sans-serif] text-[21vw] sm:text-[21.5vw] md:text-[21.8vw] lg:text-[22vw] leading-none tracking-[-0.025em] uppercase bg-gradient-to-b from-[#E50914] via-[#94000B] to-[#3A0004] bg-clip-text text-transparent font-normal select-none whitespace-nowrap text-center filter drop-shadow-[0_0_35px_rgba(229,9,20,0.3)] origin-top pt-1"
-            style={{
-              transform: 'scale(1.38) scaleY(1.18)',
-              transformOrigin: 'top center',
-            }}
+      <div className="flex flex-col lg:hidden w-full bg-[#0B0B0B] px-5 pt-4 pb-6">
+        {/* Baris 1: Top Header */}
+        <div className="flex justify-between items-start gap-2">
+          <div className="flex flex-col text-left">
+            <span className="font-condensed text-[10px] leading-tight font-bold tracking-[0.18em] text-[#C4121A] uppercase">
+              FULL-STACK DEV
+            </span>
+            <span className="font-condensed text-[10px] leading-tight font-bold tracking-[0.18em] text-[#C4121A] uppercase">
+              DATA ANALYST
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] tracking-widest text-white/80 font-medium uppercase text-right shrink-0">
+            <span>AVAILABLE FOR FREELANCE</span>
+            <span className="text-[#C4121A] text-xs leading-none animate-pulse">✦</span>
+          </div>
+        </div>
+
+        {/* Baris 2: Editorial Portrait Stack — Center */}
+        <div className="relative w-full flex flex-col items-center mt-4">
+          <div
+            aria-hidden="true"
+            className="z-0 w-full pt-2 text-center font-['Bebas_Neue',sans-serif] font-bold uppercase leading-[0.92] text-[25vw] sm:text-[19vw] tracking-[0.015em] scale-x-[1.06] scale-y-[1.15] bg-gradient-to-b from-[#E50914] via-[#94000B] to-[#3A0004] bg-clip-text text-transparent select-none whitespace-nowrap filter drop-shadow-[0_0_25px_rgba(229,9,20,0.3)] origin-center"
           >
             PORTFOLIO
-          </h1>
+          </div>
+
+          <div className="relative z-10 w-full flex justify-center">
+            <img
+              src={heroCutoutImg}
+              alt={profile.full_name}
+              className="relative z-10 mx-auto w-[78%] max-w-[300px] -mt-[17vw] sm:-mt-[14vw] object-contain pointer-events-none select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.9)]"
+              style={{
+                WebkitMaskImage: 'linear-gradient(to bottom, black 58%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, black 58%, transparent 100%)',
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Baris 3: Nama Menumpang di Area Kaos Hitam */}
+        <div className="relative z-20 w-full max-w-[340px] mx-auto -mt-24 px-2 text-left">
+          <div className="font-script text-2xl italic text-white/95 mb-0.5">
+            Hello, I'm
+          </div>
+          <h2 className="font-condensed text-5xl sm:text-6xl font-extrabold leading-[0.88] tracking-tight uppercase text-white">
+            {firstName}
+            <br />
+            {lastName}
+          </h2>
+        </div>
+
+        {/* Baris 4 & 5: Role, Deskripsi, Status & Statistik */}
+        <div className="w-full max-w-[340px] mx-auto px-2 mt-3 flex flex-col gap-2.5 text-left">
+          <div className="font-condensed text-sm font-bold text-red-600 leading-tight uppercase tracking-wider">
+            FULL-STACK DEV &amp;
+            <br />
+            DATA ANALYST
+          </div>
+
+          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            {profile.short_bio ||
+              'Lulusan S1 Sistem Informasi yang berfokus pada pengembangan aplikasi web end-to-end dan analisis data terstruktur. Menggabungkan arsitektur sistem yang skalabel dengan pengolahan data akurat untuk menghasilkan solusi digital yang berdampak.'}
+          </p>
+
+          <div className="flex items-center gap-2.5 text-[11px] tracking-[0.2em] text-zinc-400 uppercase font-mono pt-0.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-red-600 flex items-center justify-center text-[7px] text-black font-bold">
+              ●
+            </span>
+            <span>AVAILABLE WORLDWIDE</span>
+          </div>
+
+          {/* Baris 5: Statistik 3 Kolom Rapi di Bawah */}
+          <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-white/10">
+            <div className="flex flex-col gap-1">
+              <span className="font-condensed text-2xl font-bold text-red-600 leading-none">
+                {profile.years_exp || 3}+
+              </span>
+              <span className="text-[9px] text-zinc-400 leading-tight uppercase font-medium">
+                YEARS
+                <br />
+                EXPERIENCE
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <span className="font-condensed text-2xl font-bold text-red-600 leading-none">
+                {profile.projects_completed > 0 ? profile.projects_completed : 40}+
+              </span>
+              <span className="text-[9px] text-zinc-400 leading-tight uppercase font-medium">
+                PROJECTS
+                <br />
+                COMPLETED
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <span className="font-condensed text-2xl font-bold text-red-600 leading-none">
+                {profile.happy_clients > 0 ? profile.happy_clients : 20}+
+              </span>
+              <span className="text-[9px] text-zinc-400 leading-tight uppercase font-medium">
+                HAPPY
+                <br />
+                CLIENTS
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* =========================================================================
-          LAYER 2: Foto Subjek Cutout (z-20, absolute bottom-0)
-          Menimpa bagian tengah huruf "PORTFOLIO"
+          DESKTOP LAYOUT (>= 1024px): 100% IDENTIK DENGAN VERSI ASLI
           ========================================================================= */}
-      <div
-        ref={portraitRef}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex items-end justify-center pointer-events-none w-full max-w-[340px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-[580px] xl:max-w-[640px] h-[72vh] sm:h-[78vh] md:h-[84vh] lg:h-[88vh]"
-      >
-        <img
-          src={heroCutoutImg}
-          alt={profile.full_name}
-          className="w-full h-full object-contain object-bottom select-none pointer-events-none drop-shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
-        />
-        {/* Soft bottom blend to black */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0B0B0B] to-transparent pointer-events-none" />
-      </div>
+      <div className="hidden lg:block relative w-full h-full">
+        {/* =========================================================================
+            LAYER 1: Background Text "PORTFOLIO" (z-10, absolute)
+            Skala lebar 1.38x, tinggi berakhir tepat di bawah nama putih (tidak menabrak role merah)
+            ========================================================================= */}
+        <div
+          ref={bgScrollRef}
+          className="absolute inset-x-0 top-[3.5vh] md:top-[4vh] w-full flex justify-center pointer-events-none z-10 select-none"
+        >
+          <div ref={bgTextRef} className="w-full flex justify-center items-start will-change-transform">
+            <h1
+              className="font-['Bebas_Neue',sans-serif] text-[21vw] sm:text-[21.5vw] md:text-[21.8vw] lg:text-[22vw] leading-none tracking-[-0.025em] uppercase bg-gradient-to-b from-[#E50914] via-[#94000B] to-[#3A0004] bg-clip-text text-transparent font-normal select-none whitespace-nowrap text-center filter drop-shadow-[0_0_35px_rgba(229,9,20,0.3)] origin-top pt-1"
+              style={{
+                transform: 'scale(1.38) scaleY(1.18)',
+                transformOrigin: 'top center',
+              }}
+            >
+              PORTFOLIO
+            </h1>
+          </div>
+        </div>
+
+        {/* =========================================================================
+            LAYER 2: Foto Subjek Cutout (z-20, absolute bottom-0)
+            Menimpa bagian tengah huruf "PORTFOLIO"
+            ========================================================================= */}
+        <div
+          ref={portraitRef}
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 flex items-end justify-center pointer-events-none w-full max-w-[340px] sm:max-w-[420px] md:max-w-[500px] lg:max-w-[580px] xl:max-w-[640px] h-[72vh] sm:h-[78vh] md:h-[84vh] lg:h-[88vh]"
+        >
+          <img
+            src={heroCutoutImg}
+            alt={profile.full_name}
+            className="w-full h-full object-contain object-bottom select-none pointer-events-none drop-shadow-[0_25px_50px_rgba(0,0,0,0.9)]"
+          />
+          {/* Soft bottom blend to black */}
+          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0B0B0B] to-transparent pointer-events-none" />
+        </div>
 
       {/* =========================================================================
           LAYER 3: Konten Teks & Navigasi (z-30, relative w-full h-full px-6 sm:px-10 md:px-14 lg:px-16 pt-3 sm:pt-4 md:pt-5 pb-6 sm:pb-8 md:pb-10 flex flex-col justify-between)
@@ -315,7 +436,7 @@ export const Layer1Hero: React.FC = () => {
             {/* Bio Description */}
             <p className="text-xs sm:text-[13px] text-[#A1A1AA] leading-relaxed max-w-[280px] sm:max-w-[320px]">
               {profile.short_bio ||
-                'I design and build stylish, user-focused web experiences that combine creativity with strategy. Passionate about clean design, smooth interactions, and details that make a difference.'}
+                'Lulusan S1 Sistem Informasi yang berfokus pada pengembangan aplikasi web end-to-end dan analisis data terstruktur. Menggabungkan arsitektur sistem yang skalabel dengan pengolahan data akurat untuk menghasilkan solusi digital yang berdampak.'}
             </p>
 
             {/* Available Worldwide Micro Badge */}
@@ -378,6 +499,7 @@ export const Layer1Hero: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

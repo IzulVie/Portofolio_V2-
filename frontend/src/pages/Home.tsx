@@ -22,7 +22,7 @@ export const Home: React.FC = () => {
   }, []);
 
   return (
-    <main className="relative w-full bg-[#070708] min-h-screen text-white">
+    <main className="relative w-full bg-[#070708] min-h-screen text-white overflow-x-clip">
       {/* Floating Clean Navigation Bar (reveals smoothly on scroll to preserve clean hero top bar) */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 bg-[#070708]/90 backdrop-blur-md border-b border-white/5 transition-all duration-500 ${

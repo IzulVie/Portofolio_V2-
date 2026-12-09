@@ -457,7 +457,7 @@ export const Layer2Projects: React.FC = () => {
     <section
       ref={containerRef}
       id="projects"
-      className="relative w-full h-[320vh] bg-[#070708] text-white select-none border-b border-white/5"
+      className="relative w-full h-[320vh] bg-[#070708] text-white select-none border-b border-white/5 overflow-x-clip"
     >
       {/* Sticky Fullscreen Stage (Pinned naturally by CSS without GSAP layout glitches) */}
       <div className="sticky top-0 w-full h-screen min-h-[680px] flex flex-col justify-between pt-20 sm:pt-22 md:pt-24 pb-4 overflow-hidden">
