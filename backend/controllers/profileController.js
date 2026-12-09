@@ -18,8 +18,8 @@ const getProfile = async (req, res, next) => {
       const defaultProfile = {
         id: 1,
         full_name: 'Muhammad Zulfikar',
-        headline_role: 'Web Developer & UI/UX Creator',
-        short_bio: 'Information Systems student and full-stack developer passionate about interactive web design, modern architecture, and smooth motion engineering.',
+        headline_role: 'Full-Stack Developer & Data Analyst',
+        short_bio: 'Lulusan S1 Sistem Informasi yang berfokus pada pengembangan aplikasi web end-to-end dan analisis data terstruktur. Menggabungkan arsitektur sistem yang skalabel dengan pengolahan data akurat untuk menghasilkan solusi digital yang berdampak.',
         years_exp: 3,
         projects_completed: 18,
         happy_clients: 14

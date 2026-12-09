@@ -115,8 +115,8 @@ INSERT INTO profile_metrics (id, full_name, headline_role, short_bio, years_exp,
 (
     1,
     'Muhammad Zulfikar',
-    'Web Developer & UI/UX Creator',
-    'Mahasiswa S1 Sistem Informasi yang berfokus pada arsitektur web modern, rekayasa antarmuka berkinerja tinggi, dan pengalaman interaktif berbasis animasi kinestetik. Menggabungkan ketelitian rekayasa sistem dengan estetika visual tingkat lanjut.',
+    'Full-Stack Developer & Data Analyst',
+    'Lulusan S1 Sistem Informasi yang berfokus pada pengembangan aplikasi web end-to-end dan analisis data terstruktur. Menggabungkan arsitektur sistem yang skalabel dengan pengolahan data akurat untuk menghasilkan solusi digital yang berdampak.',
     3,
     18,
     14

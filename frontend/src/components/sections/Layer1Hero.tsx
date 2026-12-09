@@ -262,10 +262,10 @@ export const Layer1Hero: React.FC = () => {
           {/* Top Left: Role / Creator Title */}
           <div className="flex flex-col text-left">
             <span className="font-condensed text-xs sm:text-sm tracking-[0.2em] text-[#C4121A] font-bold leading-tight uppercase">
-              WEB DESIGNER
+              FULL-STACK DEV
             </span>
             <span className="font-condensed text-xs sm:text-sm tracking-[0.2em] text-[#C4121A] font-bold leading-tight uppercase">
-              DIGITAL CREATOR
+              DATA ANALYST
             </span>
           </div>
 
@@ -307,9 +307,9 @@ export const Layer1Hero: React.FC = () => {
 
             {/* Red Role Title - Diturunkan agar bersih di atas background hitam */}
             <div className="font-condensed text-base sm:text-lg md:text-xl text-[#C4121A] font-bold tracking-wider uppercase mt-5 sm:mt-6 mb-2 leading-tight">
-              WEB DESIGNER &amp;
+              FULL-STACK DEV &amp;
               <br />
-              UI/UX CREATOR
+              DATA ANALYST
             </div>
 
             {/* Bio Description */}

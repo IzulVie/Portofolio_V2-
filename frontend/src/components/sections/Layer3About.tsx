@@ -151,7 +151,7 @@ export const Layer3About: React.FC = () => {
                         MUHAMMAD ZULFIKAR
                       </h4>
                       <p className="text-xs text-[#E50914] font-mono mt-0.5 tracking-wider uppercase">
-                        S1 SISTEM INFORMASI • FULL-STACK CREATOR
+                        S1 SISTEM INFORMASI • FULL-STACK DEV &amp; DATA ANALYST
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -188,7 +188,7 @@ export const Layer3About: React.FC = () => {
             {/* Narrative Body Copy */}
             <div className="space-y-4 text-sm sm:text-base text-white/70 leading-relaxed font-sans">
               <p>
-                Sebagai mahasiswa Sistem Informasi dan perancang antarmuka digital, saya memandang pengembangan web bukan sekadar merangkai baris kode fungsional, melainkan merancang pengalaman spasial yang memiliki ritme, kedalaman, dan karakter kuat.
+                Sebagai lulusan S1 Sistem Informasi yang berfokus pada pengembangan aplikasi web end-to-end dan analisis data terstruktur, saya memandang pengembangan perangkat lunak bukan sekadar merangkai kode fungsional, melainkan membangun sistem yang terukur, efisien, dan berbasis data.
               </p>
               <p>
                 Fokus utama saya bertumpu pada konvergensi harmonis antara kehandalan arsitektur backend—mulai dari skema database relasional terindeks, pipeline RESTful API yang efisien, hingga otentikasi aman—dengan keahlian frontend modern yang halus dan responsif di bawah kendali animasi GSAP dan interaktivitas tingkat lanjut.
