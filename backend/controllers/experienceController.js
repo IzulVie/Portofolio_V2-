@@ -36,7 +36,7 @@ const getExperiences = async (req, res, next) => {
     let sql = 'SELECT * FROM experiences';
     const params = [];
 
-    if (type && ['education', 'internship'].includes(type.toLowerCase())) {
+    if (type && ['education', 'internship', 'certification'].includes(type.toLowerCase())) {
       sql += ' WHERE type = ?';
       params.push(type.toLowerCase());
     }
@@ -95,10 +95,10 @@ const createExperience = async (req, res, next) => {
       });
     }
 
-    if (!['education', 'internship'].includes(type.toLowerCase())) {
+    if (!['education', 'internship', 'certification'].includes(type.toLowerCase())) {
       return res.status(400).json({
         success: false,
-        message: "Tipe harus berupa 'education' atau 'internship'."
+        message: "Tipe harus berupa 'education', 'internship', atau 'certification'."
       });
     }
 

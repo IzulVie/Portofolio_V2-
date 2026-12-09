@@ -64,7 +64,7 @@ CREATE TABLE projects (
 DROP TABLE IF EXISTS experiences;
 CREATE TABLE experiences (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    type ENUM('education', 'internship') NOT NULL,
+    type ENUM('education', 'internship', 'certification') NOT NULL,
     title VARCHAR(150) NOT NULL,
     institution VARCHAR(150) NOT NULL,
     period VARCHAR(50) NOT NULL,
@@ -242,33 +242,33 @@ INSERT INTO projects (title, slug, category, image_url, description, tech_stack,
     10
 );
 
--- Seed Riwayat Edukasi & Pengalaman Magang (Layer 3)
+-- Seed Riwayat Edukasi, Pengalaman Magang & Sertifikasi (Layer 3)
 INSERT INTO experiences (type, title, institution, period, description, preview_image_url, display_order) VALUES
 (
     'education',
-    'S1 Sistem Informasi',
+    'S1 Sistem Informasi (S.Kom)',
     'Fakultas Ilmu Komputer & Teknologi Informasi',
-    '2022 — Sekarang',
-    'Mendalami arsitektur sistem basis data, rekayasa perangkat lunak berorientasi objek, analisis bisnis digital, dan perancangan interaksi manusia-komputer (HCI).',
+    '2022 – Nov 2026',
+    'Lulus dengan IPK 3.69. Menyusun skripsi "Implementasi Sistem Informasi Arsip Digital Berbasis Web pada BPKD Jakarta Pusat", berfokus pada rekayasa perangkat lunak full-stack, arsitektur database MySQL, dan analisis data sistem.',
     '/uploads/experiences/edu-campus.webp',
     1
 ),
 (
     'internship',
-    'Full-Stack Developer Intern',
-    'Nusantara Tech Innovator Labs',
-    'Jul 2025 — Des 2025',
-    'Mengembangkan modul RESTful API skala mikro, mengoptimasi query database relasional MySQL, dan mengintegrasikan dashboard admin dinamis dengan React.',
-    '/uploads/experiences/intern-nusantara.webp',
+    'Full-Stack Web Developer Intern',
+    'BPKD Jakarta Pusat',
+    '2024 – 2025',
+    'Mengembangkan sistem informasi arsip digital berbasis web (P_Arsip_BPKD) dan sistem SIMBA untuk digitalisasi pengelolaan dokumen serta optimasi query database MySQL.',
+    '/uploads/experiences/intern-bpkd.webp',
     2
 ),
 (
-    'internship',
-    'UI/UX & Frontend Specialist Intern',
-    'Vanguard Creative Digital Agency',
-    'Jan 2025 — Jun 2025',
-    'Memimpin perancangan wireframe hingga hi-fi prototype, menyusun design tokens modular, dan mengimplementasikan animasi transisi layout web berbasis GSAP.',
-    '/uploads/experiences/intern-vanguard.webp',
+    'certification',
+    'Sertifikasi Kompetensi BNSP',
+    'Badan Nasional Sertifikasi Profesi (BNSP)',
+    '2026',
+    'Lulus uji kompetensi profesi nasional di bidang rekayasa perangkat lunak, perancangan arsitektur sistem informasi, dan manajemen basis data.',
+    '/uploads/experiences/cert-bnsp.webp',
     3
 );
 

@@ -19,6 +19,7 @@ import { useGSAP } from '@gsap/react';
 import {
   GraduationCap,
   Briefcase,
+  Award,
   ArrowUpRight,
   CheckCircle2,
 } from 'lucide-react';
@@ -151,7 +152,7 @@ export const Layer3About: React.FC = () => {
                         MUHAMMAD ZULFIKAR
                       </h4>
                       <p className="text-xs text-[#E50914] font-mono mt-0.5 tracking-wider uppercase">
-                        S1 SISTEM INFORMASI • FULL-STACK DEV &amp; DATA ANALYST
+                        S1 SISTEM INFORMASI (S.KOM) • FULL-STACK DEV &amp; DATA ANALYST
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -213,10 +214,10 @@ export const Layer3About: React.FC = () => {
                   ACADEMIC
                 </span>
                 <span className="text-sm font-semibold text-white mt-1 block">
-                  S1 Sistem Informasi
+                  S1 Sistem Informasi (S.Kom)
                 </span>
                 <span className="text-[11px] text-white/40 block mt-0.5">
-                  Information Systems
+                  IPK 3.69 • Information Systems
                 </span>
               </div>
               <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 col-span-2 sm:col-span-1">
@@ -270,6 +271,8 @@ export const Layer3About: React.FC = () => {
                   <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-[#E50914] group-hover:border-[#E50914]/40 transition-colors">
                     {exp.type === 'education' ? (
                       <GraduationCap className="w-4 h-4" />
+                    ) : exp.type === 'certification' ? (
+                      <Award className="w-4 h-4" />
                     ) : (
                       <Briefcase className="w-4 h-4" />
                     )}
@@ -320,8 +323,8 @@ export const Layer3About: React.FC = () => {
                 <div className="h-28 w-full rounded-xl overflow-hidden bg-black/80 border border-white/10 relative flex flex-col justify-between p-3">
                   {activeExpHover.preview_image_url &&
                     !activeExpHover.preview_image_url.includes('edu-campus.webp') &&
-                    !activeExpHover.preview_image_url.includes('intern-nusantara.webp') &&
-                    !activeExpHover.preview_image_url.includes('intern-vanguard.webp') && (
+                    !activeExpHover.preview_image_url.includes('intern-bpkd.webp') &&
+                    !activeExpHover.preview_image_url.includes('cert-bnsp.webp') && (
                       <img
                         src={activeExpHover.preview_image_url}
                         alt={activeExpHover.title}

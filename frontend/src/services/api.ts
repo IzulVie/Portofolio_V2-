@@ -203,7 +203,7 @@ export async function getProjects(): Promise<Project[]> {
 
 export interface Experience {
   id: number;
-  type: 'education' | 'internship';
+  type: 'education' | 'internship' | 'certification';
   title: string;
   institution: string;
   period: string;
@@ -216,34 +216,34 @@ export const defaultExperiences: Experience[] = [
   {
     id: 1,
     type: 'education',
-    title: 'S1 Sistem Informasi',
+    title: 'S1 Sistem Informasi (S.Kom)',
     institution: 'Fakultas Ilmu Komputer & Teknologi Informasi',
-    period: '2022 — Sekarang',
+    period: '2022 – Nov 2026',
     description:
-      'Mendalami arsitektur sistem basis data, rekayasa perangkat lunak berorientasi objek, analisis bisnis digital, dan perancangan interaksi manusia-komputer (HCI).',
+      'Lulus dengan IPK 3.69. Menyusun skripsi "Implementasi Sistem Informasi Arsip Digital Berbasis Web pada BPKD Jakarta Pusat", berfokus pada rekayasa perangkat lunak full-stack, arsitektur database MySQL, dan analisis data sistem.',
     preview_image_url: '/uploads/experiences/edu-campus.webp',
     display_order: 1,
   },
   {
     id: 2,
     type: 'internship',
-    title: 'Full-Stack Developer Intern',
-    institution: 'Nusantara Tech Innovator Labs',
-    period: 'Jul 2025 — Des 2025',
+    title: 'Full-Stack Web Developer Intern',
+    institution: 'BPKD Jakarta Pusat',
+    period: '2024 – 2025',
     description:
-      'Mengembangkan modul RESTful API skala mikro, mengoptimasi query database relasional MySQL, dan mengintegrasikan dashboard admin dinamis dengan React.',
-    preview_image_url: '/uploads/experiences/intern-nusantara.webp',
+      'Mengembangkan sistem informasi arsip digital berbasis web (P_Arsip_BPKD) dan sistem SIMBA untuk digitalisasi pengelolaan dokumen serta optimasi query database MySQL.',
+    preview_image_url: '/uploads/experiences/intern-bpkd.webp',
     display_order: 2,
   },
   {
     id: 3,
-    type: 'internship',
-    title: 'UI/UX & Frontend Specialist Intern',
-    institution: 'Vanguard Creative Digital Agency',
-    period: 'Jan 2025 — Jun 2025',
+    type: 'certification',
+    title: 'Sertifikasi Kompetensi BNSP',
+    institution: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+    period: '2026',
     description:
-      'Memimpin perancangan wireframe hingga hi-fi prototype, menyusun design tokens modular, dan mengimplementasikan animasi transisi layout web berbasis GSAP.',
-    preview_image_url: '/uploads/experiences/intern-vanguard.webp',
+      'Lulus uji kompetensi profesi nasional di bidang rekayasa perangkat lunak, perancangan arsitektur sistem informasi, dan manajemen basis data.',
+    preview_image_url: '/uploads/experiences/cert-bnsp.webp',
     display_order: 3,
   },
 ];

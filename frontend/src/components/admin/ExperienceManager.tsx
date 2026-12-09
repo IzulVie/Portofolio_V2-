@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import {
   GraduationCap,
   Briefcase,
+  Award,
   Plus,
   Edit3,
   Trash2,
@@ -50,7 +51,7 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
   const [isExpDeleteModalOpen, setIsExpDeleteModalOpen] = useState(false);
   const [selectedExp, setSelectedExp] = useState<Experience | null>(null);
 
-  const [expType, setExpType] = useState<'education' | 'internship'>('education');
+  const [expType, setExpType] = useState<'education' | 'internship' | 'certification'>('education');
   const [expTitle, setExpTitle] = useState('');
   const [expInstitution, setExpInstitution] = useState('');
   const [expPeriod, setExpPeriod] = useState('');
@@ -345,6 +346,8 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
                   >
                     {exp.type === 'education' ? (
                       <GraduationCap className="w-6 h-6" />
+                    ) : exp.type === 'certification' ? (
+                      <Award className="w-6 h-6" />
                     ) : (
                       <Briefcase className="w-6 h-6" />
                     )}
@@ -502,6 +505,7 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
                   >
                     <option value="education">Education (Pendidikan)</option>
                     <option value="internship">Internship (Magang / Kerja)</option>
+                    <option value="certification">Certification (Sertifikasi)</option>
                   </select>
                 </div>
 
@@ -530,7 +534,7 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
                   value={expTitle}
                   onChange={(e) => setExpTitle(e.target.value)}
                   required
-                  placeholder="Contoh: S1 Sistem Informasi / Full-Stack Developer Intern"
+                  placeholder="Contoh: S1 Sistem Informasi (S.Kom) / Full-Stack Web Developer Intern"
                   className="w-full bg-[#18181A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914] transition-colors"
                 />
               </div>
@@ -559,7 +563,7 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
                     value={expPeriod}
                     onChange={(e) => setExpPeriod(e.target.value)}
                     required
-                    placeholder="Contoh: 2022 — Sekarang"
+                    placeholder="Contoh: 2022 – Nov 2026"
                     className="w-full bg-[#18181A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914] transition-colors"
                   />
                 </div>
