@@ -218,7 +218,7 @@ export const defaultExperiences: Experience[] = [
     type: 'education',
     title: 'S1 Sistem Informasi (S.Kom)',
     institution: 'Fakultas Ilmu Komputer & Teknologi Informasi',
-    period: '2022 – Nov 2026',
+    period: '2022 – Agu 2026',
     description:
       'Lulus dengan IPK 3.69. Menyusun skripsi "Implementasi Sistem Informasi Arsip Digital Berbasis Web pada BPKD Jakarta Pusat", berfokus pada rekayasa perangkat lunak full-stack, arsitektur database MySQL, dan analisis data sistem.',
     preview_image_url: '/uploads/experiences/edu-campus.webp',

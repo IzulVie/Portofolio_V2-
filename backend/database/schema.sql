@@ -248,7 +248,7 @@ INSERT INTO experiences (type, title, institution, period, description, preview_
     'education',
     'S1 Sistem Informasi (S.Kom)',
     'Fakultas Ilmu Komputer & Teknologi Informasi',
-    '2022 – Nov 2026',
+    '2022 – Agu 2026',
     'Lulus dengan IPK 3.69. Menyusun skripsi "Implementasi Sistem Informasi Arsip Digital Berbasis Web pada BPKD Jakarta Pusat", berfokus pada rekayasa perangkat lunak full-stack, arsitektur database MySQL, dan analisis data sistem.',
     '/uploads/experiences/edu-campus.webp',
     1

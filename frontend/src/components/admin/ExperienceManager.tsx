@@ -563,7 +563,7 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
                     value={expPeriod}
                     onChange={(e) => setExpPeriod(e.target.value)}
                     required
-                    placeholder="Contoh: 2022 – Nov 2026"
+                    placeholder="Contoh: 2022 – Agu 2026"
                     className="w-full bg-[#18181A] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#E50914] transition-colors"
                   />
                 </div>
